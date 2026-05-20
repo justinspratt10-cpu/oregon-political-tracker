@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oregon Cash Grab | The Political & Economic Accountability Ledger</title>
+  <meta name="description" content="Explore the records of Oregon governors and Portland & Gresham mayors since 2010. Compare achievements, failures, political spending, and economic performance.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons via CDN for beautiful UI graphics -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Glow Effects -->
+  <div class="glow-bg-primary"></div>
+  <div class="glow-bg-secondary"></div>
+
+  <!-- Header Section with Hero Banner -->
+  <header class="app-header">
+    <div class="hero-container">
+      <img src="images/oregon_scandal_hero.png" alt="Oregon Cash Grab Banner" class="hero-image" id="hero-banner-img">
+      <div class="hero-overlay">
+        <div class="tagline"><i class="fa-solid fa-scale-unbalanced-flip"></i> Accountability Ledger</div>
+        <h1 class="main-title">Oregon Cash Grab</h1>
+        <p class="subtitle">Tracking the Good, the Bad, and the Misplaced Millions of Oregon's Public Servants (2010 - 2026)</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tab Bar -->
+  <nav class="main-nav" id="sticky-nav">
+    <div class="nav-container">
+      <button class="nav-tab active" data-tab="governors" id="tab-governors">
+        <i class="fa-solid fa-building-columns"></i> Governors
+      </button>
+      <button class="nav-tab" data-tab="portland" id="tab-portland">
+        <i class="fa-solid fa-city"></i> Portland Mayors
+      </button>
+      <button class="nav-tab" data-tab="gresham" id="tab-gresham">
+        <i class="fa-solid fa-tree-city"></i> Gresham Mayors
+      </button>
+      <button class="nav-tab text-accent" data-tab="scandals" id="tab-scandals">
+        <i class="fa-solid fa-sack-dollar"></i> Hall of Misplaced Millions
+      </button>
+      <button class="nav-tab" data-tab="economy" id="tab-economy">
+        <i class="fa-solid fa-chart-line"></i> Economy Index
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="app-content">
+
+    <!-- Universal Filters Bar (Hidden on Economy Tab) -->
+    <section class="filters-section" id="filters-container">
+      <div class="filter-group search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search by name, term, key accomplishment, or scandal..." aria-label="Search leaders">
+      </div>
+      
+      <div class="filter-controls">
+        <div class="filter-group">
+          <label for="party-filter"><i class="fa-solid fa-filter"></i> Party:</label>
+          <select id="party-filter" aria-label="Filter by Party">
+            <option value="all">All Parties</option>
+            <option value="Democrat">Democratic</option>
+            <option value="Republican">Republican</option>
+            <option value="Independent">Independent / Interim</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sort-filter"><i class="fa-solid fa-sort"></i> Sort By:</label>
+          <select id="sort-filter" aria-label="Sort Order">
+            <option value="chronological">Chronological (Oldest First)</option>
+            <option value="reverse">Newest First</option>
+            <option value="alphabetical">Alphabetical Name</option>
+            <option value="controversy-level">Scandal Metric (High to Low)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Sections dynamically swapped or hidden -->
+    
+    <!-- Grid for Leaders / Profiles -->
+    <section class="grid-section active" id="profiles-section">
+      <div class="grid-container" id="cards-grid">
+        <!-- JS will dynamically render card articles here -->
+      </div>
+    </section>
+
+    <!-- Economy Section (Hidden by default, shown when Economy Tab is active) -->
+    <section class="economy-section hidden" id="economy-container">
+      <div class="glass-panel economy-dashboard">
+        <div class="economy-header">
+          <div class="economy-title-block">
+            <h2><i class="fa-solid fa-chart-area"></i> Oregon Economic Trend (2010 - 2026)</h2>
+            <p>Compare Oregon's growth, job market, and cost of living under different administrative tenures.</p>
+          </div>
+          
+          <!-- Economy Toggles -->
+          <div class="chart-controls">
+            <button class="chart-btn active" data-metric="unemployment" id="btn-unemployment">
+              <i class="fa-solid fa-user-minus"></i> Unemployment
+            </button>
+            <button class="chart-btn" data-metric="gdp" id="btn-gdp">
+              <i class="fa-solid fa-coins"></i> Real GDP ($B)
+            </button>
+            <button class="chart-btn" data-metric="housing" id="btn-housing">
+              <i class="fa-solid fa-house-chimney"></i> Housing Index
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Interactive SVG Chart Canvas Area -->
+        <div class="chart-wrapper">
+          <div class="governor-timeline-bar" id="governor-timeline-labels">
+            <!-- Dynamic vertical lines showing who was governor and dates -->
+          </div>
+          <div class="svg-container" id="svg-chart-container">
+            <!-- Dynamic SVG chart will be drawn here -->
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-color color-unemployment"></span> Unemployment Rate (%)</div>
+            <div class="legend-item"><span class="legend-color color-gdp"></span> Real GDP (Billions)</div>
+            <div class="legend-item"><span class="legend-color color-housing"></span> House Price Index (Base 100)</div>
+          </div>
+        </div>
+
+        <!-- Economic Key Stats Cards -->
+        <div class="economy-stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-label">Historical High Unemployment</div>
+            <div class="stat-value text-red" id="stat-high-unemployment">13.7%</div>
+            <div class="stat-meta">April 2020 (Pandemic Spike)</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-label">Historical Low Unemployment</div>
+            <div class="stat-value text-green" id="stat-low-unemployment">3.4%</div>
+            <div class="stat-meta">Oct 2019 - Jan 2020</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-label">Real GDP Peak (2025/2026)</div>
+            <div class="stat-value text-gold" id="stat-peak-gdp">$266.6B</div>
+            <div class="stat-meta">Modest 1.2% Projected Annual Growth</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-label">Median Housing Price Growth</div>
+            <div class="stat-value text-crimson" id="stat-housing-growth">+104%</div>
+            <div class="stat-meta">Statewide Index since 2010</div>
+          </div>
+        </div>
+
+        <!-- Detailed Economic Summary Accordion -->
+        <div class="economy-analysis glass-card">
+          <h3><i class="fa-solid fa-money-bill-trend-up"></i> Timeline Analysis & Highlights</h3>
+          <ul class="analysis-list">
+            <li>
+              <strong>2010–2015 Recovery:</strong> Post-recession recovery led by Kitzhaber saw a steady drop in unemployment from 10.2% down to 5.4%, accompanied by the formation of local Coordinated Care Organizations.
+            </li>
+            <li>
+              <strong>2015–2019 Expansion:</strong> Under Governor Kate Brown, Oregon experienced strong economic expansion. Unemployment reached a historic low of 3.4% in late 2019, driven by high tech and healthcare sectors.
+            </li>
+            <li>
+              <strong>2020 Pandemic Shock:</strong> COVID-19 restrictions spiked unemployment to a historic 13.7% in April 2020. However, Oregon's high-tech and federal subsidies stimulated a rapid V-shaped recovery.
+            </li>
+            <li>
+              <strong>2023–2026 Housing Crisis & Moderation:</strong> Under Tina Kotek, unemployment has stabilized around 5.2%. Focus has shifted to building new housing to address severe supply deficits and skyrocketing median prices, which have topped $500,000.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed Modal for Corruption Ledger / Deep Dives -->
+  <div class="modal-overlay hidden" id="details-modal" aria-hidden="true" role="dialog">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close details dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-content" id="modal-body">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <i class="fa-solid fa-scale-unbalanced"></i> Oregon Cash Grab
+      </div>
+      <p class="footer-disclaimer">
+        Disclaimer: This dashboard compile public records, official ethics complaints, audits, and economic indices from the U.S. Bureau of Economic Analysis (BEA), U.S. Bureau of Labor Statistics (BLS), Oregon Secretary of State, and the Oregon Government Ethics Commission. Embezzlement figures represent official fines, consulting contracts in question, indicted amounts, or misappropriated funds under official investigation.
+      </p>
+      <p class="footer-copyright">&copy; 2026 Oregon Political Accountability Initiative. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="js/app.js" defer></script>
+</body>
+</html>
